@@ -352,6 +352,16 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version: stable
+      # The tests build the examples, which fetch the private pmin
+      # libraries when they are not already cached.
+      - name: Let Go read the pmin libraries
+        env:
+          TOKEN: ${{ secrets.MINT_READ_TOKEN }}
+        run: |
+          token="$(printf %s "$TOKEN" | tr -d '[:space:]')"
+          if [ -n "$token" ]; then
+            git config --global url."https://x-access-token:${token}@github.com/".insteadOf "https://github.com/"
+          fi
       - name: Install Emacs
         run: sudo apt-get update && sudo apt-get install -y emacs-nox
       - name: ERT
