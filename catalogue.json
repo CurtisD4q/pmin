@@ -270,6 +270,7 @@
     "audience": "user",
     "requires": [
       "pmin-atlas",
+      "pmin-base",
       "pmin-bridge",
       "pmin-conduit",
       "pmin-contracts",
