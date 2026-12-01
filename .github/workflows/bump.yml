@@ -1,0 +1,183 @@
+# Keeps a program on the latest pmin libraries. A program's own bump.yml
+# calls it on a schedule:
+#
+#   on:
+#     schedule:
+#       - cron: '17 4 * * *'
+#     workflow_dispatch:
+#   permissions:
+#     contents: write
+#     pull-requests: write
+#   jobs:
+#     bump:
+#       uses: CurtisD4q/pmin/.github/workflows/bump.yml@main
+#       secrets: inherit
+#
+# It moves every github.com/CurtisD4q/pmin-* line in go.mod to that
+# library's latest main, tidies, refreshes vendor/ if the program has one,
+# then builds, vets and tests. If anything changed it pushes the branch
+# pmin-bump and opens a pull request (or updates the one already open)
+# that says whether the checks passed. It never touches main.
+#
+# Two things to know:
+#
+# - The repository must allow Actions to open pull requests: Settings >
+#   Actions > General > "Allow GitHub Actions to create and approve pull
+#   requests". Without it the branch is still pushed, and the run fails
+#   with a link to open the pull request by hand.
+# - GitHub does not start CI on a pull request that Actions opened. The
+#   checks this run made are in the pull request's text; to run CI as
+#   well, close the pull request and reopen it.
+name: bump
+
+on:
+  workflow_call:
+    inputs:
+      check:
+        description: What to run to check the program after the bump
+        type: string
+        default: go build ./... && go vet ./... && go test ./...
+      branch:
+        description: The branch the bump is pushed to
+        type: string
+        default: pmin-bump
+    secrets:
+      MINT_READ_TOKEN:
+        description: A read-only token for the private pmin repositories, so Go can fetch them
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  GOPRIVATE: github.com/CurtisD4q/*
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Leave no login behind: Go must use MINT_READ_TOKEN for the other
+          # repositories. The push at the end names its own token.
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+      - name: Let Go read the pmin libraries
+        env:
+          TOKEN: ${{ secrets.MINT_READ_TOKEN }}
+        # Kept in a git config of its own, used only by the Go steps, so
+        # the push below does not go out with the read-only token. tr drops
+        # a newline or space pasted along with the secret.
+        run: |
+          token="$(printf %s "$TOKEN" | tr -d '[:space:]')"
+          : > "$RUNNER_TEMP/gitconfig-read"
+          if [ -n "$token" ]; then
+            git config --file "$RUNNER_TEMP/gitconfig-read" url."https://x-access-token:${token}@github.com/".insteadOf "https://github.com/"
+          fi
+      - name: Move the pmin libraries to their latest main
+        id: bump
+        run: |
+          export GIT_CONFIG_GLOBAL="$RUNNER_TEMP/gitconfig-read"
+          cat > "$RUNNER_TEMP/bump.sh" <<'SH'
+          # BEGIN bump.sh
+          # Moves each pmin library in go.mod to its latest main. Run from a
+          # program's root. Prints one line for each library that moved, as
+          # "name old -> new" (short commit hashes).
+          set -euo pipefail
+          pins() { # "module version" for each pmin library go.mod requires
+          	go mod edit -json | python3 -c '
+          import json, sys
+          for r in json.load(sys.stdin).get("Require") or []:
+              if r["Path"].startswith("github.com/CurtisD4q/pmin-"):
+                  print(r["Path"], r["Version"])'
+          }
+          before=$(pins)
+          [ -n "$before" ] || exit 0
+          # shellcheck disable=SC2046
+          GOFLAGS=-mod=mod go get $(echo "$before" | awk '{print $1 "@main"}') >&2
+          GOFLAGS=-mod=mod go mod tidy >&2
+          if [ -d vendor ]; then
+          	GOFLAGS=-mod=mod go mod vendor >&2
+          fi
+          after=$(pins)
+          short() { echo "${1##*-}" | cut -c1-7; }
+          echo "$after" | while read -r mod ver; do
+          	old=$(echo "$before" | awk -v m="$mod" '$1 == m {print $2}')
+          	if [ "$old" != "$ver" ]; then
+          		echo "${mod##*/} $(short "${old:-none}") -> $(short "$ver")"
+          	fi
+          done
+          # END bump.sh
+          SH
+          bash "$RUNNER_TEMP/bump.sh" | tee "$RUNNER_TEMP/moved.txt"
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Already on the latest pmin libraries."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check the program
+        id: check
+        if: steps.bump.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          CHECK: ${{ inputs.check }}
+        run: |
+          export GIT_CONFIG_GLOBAL="$RUNNER_TEMP/gitconfig-read"
+          eval "$CHECK"
+      - name: Push the branch and open the pull request
+        if: steps.bump.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ inputs.branch }}
+          CHECK: ${{ inputs.check }}
+          PASSED: ${{ steps.check.outcome == 'success' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          base="${GITHUB_REF_NAME}"
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Bump the pmin libraries to their latest main" -m "$(cat "$RUNNER_TEMP/moved.txt")"
+
+          # Nothing to do if the branch already holds exactly this bump.
+          if git fetch -q "$remote" "refs/heads/$BRANCH" 2>/dev/null &&
+             [ "$(git rev-parse 'FETCH_HEAD^{tree}')" = "$(git rev-parse 'HEAD^{tree}')" ] &&
+             [ "$(git rev-parse 'FETCH_HEAD^')" = "$(git rev-parse 'HEAD^')" ]; then
+            echo "The branch $BRANCH already holds this bump."
+          else
+            git push -q --force "$remote" "HEAD:refs/heads/$BRANCH"
+          fi
+
+          if [ "$PASSED" = true ]; then
+            result="Passed in [the run that made this]($RUN_URL): \`$CHECK\`"
+          else
+            result="**Failed** in [the run that made this]($RUN_URL): \`$CHECK\`. Read the run before merging."
+          fi
+          {
+            echo "Moves the pmin libraries to their latest main:"
+            echo
+            sed 's/^/- /' "$RUNNER_TEMP/moved.txt"
+            echo
+            echo "$result"
+            echo
+            echo "GitHub does not start CI on a pull request opened by Actions. To run CI too, close this pull request and reopen it."
+          } > "$RUNNER_TEMP/body.md"
+
+          number=$(gh pr list --head "$BRANCH" --base "$base" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --body-file "$RUNNER_TEMP/body.md"
+            echo "Updated pull request #$number."
+          elif ! gh pr create --head "$BRANCH" --base "$base" \
+                 --title "Bump the pmin libraries to their latest main" \
+                 --body-file "$RUNNER_TEMP/body.md"; then
+            echo "::error::The branch $BRANCH is pushed, but the pull request could not be opened. Allow Actions to open pull requests (Settings > Actions > General), or open it by hand: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/${base}...${BRANCH}?expand=1"
+            exit 1
+          fi
+
+          # A bump that fails its checks fails the run, so it is noticed.
+          [ "$PASSED" = true ]

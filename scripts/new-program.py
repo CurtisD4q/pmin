@@ -13,6 +13,7 @@ adds what is missing and prints what to add by hand:
   install.sh                    downloads, checks and installs the latest release
   Makefile                      build, test, install, uninstall, dist
   .github/workflows/release.yml a tag builds and publishes a release
+  .github/workflows/bump.yml    each day, a pull request for newer pmin libraries
   .github/workflows/ci.yml      the shared CI (new programs only)
 
 It never overwrites a file without --force, except scripts/dist.sh, which
@@ -101,6 +102,7 @@ def main():
     if not write(os.path.join(d, "Makefile"), mk, a.force, note="add build, test, install, uninstall and dist from templates/program/Makefile"):
         pass
     write(os.path.join(d, ".github", "workflows", "release.yml"), fill(tpl("release.yml"), a.name, a.files, a.targets), a.force)
+    write(os.path.join(d, ".github", "workflows", "bump.yml"), tpl("bump.yml"), a.force)
 
     readme = fill(tpl("README-install.md"), a.name, a.files, a.targets)
     if new:

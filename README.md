@@ -96,8 +96,9 @@ Every program built on pmin installs the same way: one command downloads its lat
 | Piece | Where | Does |
 |---|---|---|
 | `selfinstall` | [pmin-base](https://github.com/CurtisD4q/pmin-base) | `prog install` and `prog uninstall`, one line in `main` |
-| `dist.sh`, `install.sh`, `Makefile`, `release.yml`, README section | `templates/program/` | build the archives; download, check and install; `make install`; a tag publishes a release |
+| `dist.sh`, `install.sh`, `Makefile`, `release.yml`, `bump.yml`, README section | `templates/program/` | build the archives; download, check and install; `make install`; a tag publishes a release |
 | shared release | `.github/workflows/release.yml` | what a program's release.yml calls |
+| shared bump | `.github/workflows/bump.yml` | what a program's bump.yml calls: each day it moves the program's pmin libraries to their latest main, checks it, and opens a pull request if anything changed |
 | `scripts/new-program.py DIR --name NAME` | here | starts a new program with all of the above, or adds what an existing one lacks |
 | `scripts/check-program.py DIR...` | here | fails if a program is missing any of it |
 
