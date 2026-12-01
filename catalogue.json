@@ -1,5 +1,39 @@
 [
   {
+    "name": "cairn",
+    "module": "github.com/CurtisD4q/cairn",
+    "tier": "example",
+    "summary": "A security workbench built with pmin: cases, scope, tools, intrusion checks and hardening",
+    "audience": "user",
+    "requires": [
+      "pmin-base",
+      "pmin-bridge",
+      "pmin-conduit",
+      "pmin-kit",
+      "pmin-lookout",
+      "pmin-netfilter",
+      "pmin-serial",
+      "pmin-tools",
+      "pmin-warden",
+      "pmin-wrap"
+    ],
+    "status": "v0"
+  },
+  {
+    "name": "jobwatch",
+    "module": "github.com/CurtisD4q/jobwatch",
+    "tier": "example",
+    "summary": "A backup and job health program built with pmin: Loom keeps the jobs, pmin-jobhealth judges them",
+    "audience": "user",
+    "requires": [
+      "pmin-jobhealth",
+      "pmin-kit",
+      "pmin-loom",
+      "pmin-tools"
+    ],
+    "status": "v0"
+  },
+  {
     "name": "mint-wrap-legacy",
     "tier": "legacy",
     "summary": "Frozen copy of the old single repository; nothing imports it; archived"
@@ -13,6 +47,24 @@
     "name": "pmin-appkit",
     "tier": "legacy",
     "summary": "Merged into pmin-wrap as the appkit package; kept as it was for pinned users (cairn); to be archived"
+  },
+  {
+    "name": "pmin-atlas",
+    "module": "github.com/CurtisD4q/pmin-atlas",
+    "tier": "function",
+    "function": 1,
+    "slug": "files",
+    "group": "Work with files and text",
+    "title": "Navigate and manage files. Move, copy, rename, delete, find, and compress files and directories.",
+    "audience": "user",
+    "requires": [
+      "pmin-base",
+      "pmin-contracts",
+      "pmin-kit",
+      "pmin-sys",
+      "pmin-tools"
+    ],
+    "status": "v0"
   },
   {
     "name": "pmin-base",
@@ -49,6 +101,23 @@
     "summary": "Licence only; purpose not decided yet"
   },
   {
+    "name": "pmin-conduit",
+    "module": "github.com/CurtisD4q/pmin-conduit",
+    "tier": "function",
+    "function": 4,
+    "slug": "pipes",
+    "group": "Compose and automate",
+    "title": "Combine tools with pipes and redirection. Chain small commands so the output of one becomes the input of the next.",
+    "audience": "user",
+    "requires": [
+      "pmin-base",
+      "pmin-contracts",
+      "pmin-kit",
+      "pmin-tools"
+    ],
+    "status": "v0"
+  },
+  {
     "name": "pmin-contracts",
     "module": "github.com/CurtisD4q/pmin-contracts",
     "tier": "foundation",
@@ -58,6 +127,55 @@
     "requires": [
       "pmin-kit",
       "pmin-tools"
+    ],
+    "status": "v0"
+  },
+  {
+    "name": "pmin-courier",
+    "module": "github.com/CurtisD4q/pmin-courier",
+    "tier": "function",
+    "function": 13,
+    "slug": "transfer",
+    "group": "Reach out and collaborate",
+    "title": "Transfer and fetch data. Download, upload, and sync files between machines and from the web.",
+    "audience": "user",
+    "requires": [
+      "pmin-base",
+      "pmin-contracts",
+      "pmin-kit",
+      "pmin-tools"
+    ],
+    "status": "v0"
+  },
+  {
+    "name": "pmin-depot",
+    "module": "github.com/CurtisD4q/pmin-depot",
+    "tier": "function",
+    "function": 9,
+    "slug": "software",
+    "group": "Manage the system",
+    "title": "Install and manage software. Add, update, and remove packages and libraries, and pin versions.",
+    "audience": "user",
+    "requires": [
+      "pmin-base",
+      "pmin-contracts",
+      "pmin-kit",
+      "pmin-tools"
+    ],
+    "status": "v0"
+  },
+  {
+    "name": "pmin-diskmap",
+    "module": "github.com/CurtisD4q/pmin-diskmap",
+    "tier": "program",
+    "summary": "Disk map program, binary mint-dm",
+    "function": 7,
+    "audience": "user",
+    "requires": [
+      "pmin-contracts",
+      "pmin-industries",
+      "pmin-kit",
+      "pmin-scan"
     ],
     "status": "v0"
   },
@@ -78,9 +196,107 @@
     "status": "v0"
   },
   {
+    "name": "pmin-forge",
+    "module": "github.com/CurtisD4q/pmin-forge",
+    "tier": "function",
+    "function": 6,
+    "slug": "build",
+    "group": "Run and build",
+    "title": "Write, build, and run code. Compile, test, and debug programs, and run scripts and jobs.",
+    "audience": "user",
+    "requires": [
+      "pmin-base",
+      "pmin-contracts",
+      "pmin-kit",
+      "pmin-tools"
+    ],
+    "status": "v0"
+  },
+  {
+    "name": "pmin-formats",
+    "module": "github.com/CurtisD4q/pmin-formats",
+    "tier": "engine",
+    "summary": "Settings-file formats engine used by Function 3 (pmin-quill)",
+    "function": 3,
+    "audience": "user",
+    "requires": [
+      "pmin-contracts",
+      "pmin-sys"
+    ],
+    "status": "v0"
+  },
+  {
     "name": "pmin-gen",
     "tier": "legacy",
     "summary": "Merged into pmin-wrap as the gen package; kept as it was for pinned users (cairn); to be archived"
+  },
+  {
+    "name": "pmin-hearth",
+    "module": "github.com/CurtisD4q/pmin-hearth",
+    "tier": "function",
+    "function": 15,
+    "slug": "help",
+    "group": "Learn and customize",
+    "title": "Get help and tailor your environment. Use man pages and --help, and set up aliases, prompts, and shell config.",
+    "audience": "user",
+    "requires": [
+      "pmin-contracts",
+      "pmin-kit",
+      "pmin-tools"
+    ],
+    "testRequires": [
+      "pmin-help"
+    ],
+    "status": "v0"
+  },
+  {
+    "name": "pmin-help",
+    "module": "github.com/CurtisD4q/pmin-help",
+    "tier": "engine",
+    "summary": "Help engine used by Function 15 (pmin-hearth): manual pages and --help",
+    "function": 15,
+    "audience": "user",
+    "requires": [
+      "pmin-contracts",
+      "pmin-sys"
+    ],
+    "status": "v0"
+  },
+  {
+    "name": "pmin-hub",
+    "module": "github.com/CurtisD4q/pmin-hub",
+    "tier": "program",
+    "summary": "One entry point that assembles the function modules",
+    "audience": "user",
+    "requires": [
+      "pmin-atlas",
+      "pmin-base",
+      "pmin-bridge",
+      "pmin-conduit",
+      "pmin-contracts",
+      "pmin-courier",
+      "pmin-depot",
+      "pmin-engine",
+      "pmin-forge",
+      "pmin-formats",
+      "pmin-hearth",
+      "pmin-help",
+      "pmin-industries",
+      "pmin-jobhealth",
+      "pmin-kit",
+      "pmin-ledger",
+      "pmin-lens",
+      "pmin-lookout",
+      "pmin-loom",
+      "pmin-netfilter",
+      "pmin-pulse",
+      "pmin-quill",
+      "pmin-serial",
+      "pmin-tools",
+      "pmin-warden",
+      "pmin-wrap"
+    ],
+    "status": "v0"
   },
   {
     "name": "pmin-industries",
@@ -114,6 +330,18 @@
     "status": "v0"
   },
   {
+    "name": "pmin-jobhealth",
+    "module": "github.com/CurtisD4q/pmin-jobhealth",
+    "tier": "engine",
+    "summary": "Job-health engine used by Function 5 (pmin-loom)",
+    "function": 5,
+    "audience": "user",
+    "requires": [
+      "pmin-contracts"
+    ],
+    "status": "v0"
+  },
+  {
     "name": "pmin-kit",
     "module": "github.com/CurtisD4q/pmin-kit",
     "tier": "foundation",
@@ -130,6 +358,81 @@
     "status": "v0"
   },
   {
+    "name": "pmin-ledger",
+    "module": "github.com/CurtisD4q/pmin-ledger",
+    "tier": "function",
+    "function": 14,
+    "slug": "git",
+    "group": "Reach out and collaborate",
+    "title": "Track and share code. Version your work and collaborate with Git.",
+    "audience": "user",
+    "requires": [
+      "pmin-base",
+      "pmin-contracts",
+      "pmin-kit",
+      "pmin-tools"
+    ],
+    "status": "v0"
+  },
+  {
+    "name": "pmin-lens",
+    "module": "github.com/CurtisD4q/pmin-lens",
+    "tier": "function",
+    "function": 2,
+    "slug": "read",
+    "group": "Work with files and text",
+    "title": "Search and read text and data. View, filter, and summarize files and logs, from a short config to a multi-gigabyte dataset.",
+    "audience": "user",
+    "requires": [
+      "pmin-base",
+      "pmin-contracts",
+      "pmin-kit",
+      "pmin-tools"
+    ],
+    "status": "v0"
+  },
+  {
+    "name": "pmin-lookout",
+    "module": "github.com/CurtisD4q/pmin-lookout",
+    "tier": "function",
+    "function": 11,
+    "slug": "monitor",
+    "group": "Manage the system",
+    "title": "Monitor and troubleshoot. Read logs, diagnose faults, and test networks and system health.",
+    "audience": "user",
+    "requires": [
+      "pmin-base",
+      "pmin-contracts",
+      "pmin-kit",
+      "pmin-sys",
+      "pmin-tools"
+    ],
+    "testRequires": [
+      "pmin-jobhealth"
+    ],
+    "status": "v0"
+  },
+  {
+    "name": "pmin-loom",
+    "module": "github.com/CurtisD4q/pmin-loom",
+    "tier": "function",
+    "function": 5,
+    "slug": "automate",
+    "group": "Compose and automate",
+    "title": "Automate with scripts and schedules. Save repeatable work as shell scripts and run it on a timer or trigger.",
+    "audience": "user",
+    "requires": [
+      "pmin-base",
+      "pmin-contracts",
+      "pmin-kit",
+      "pmin-tools"
+    ],
+    "testRequires": [
+      "pmin-jobhealth"
+    ],
+    "status": "v0"
+  },
+  {
     "name": "pmin-media",
     "module": "github.com/CurtisD4q/pmin-media",
     "tier": "engine",
@@ -138,6 +441,71 @@
     "audience": "user",
     "requires": [
       "pmin-contracts"
+    ],
+    "status": "v0"
+  },
+  {
+    "name": "pmin-netfilter",
+    "module": "github.com/CurtisD4q/pmin-netfilter",
+    "tier": "engine",
+    "summary": "Firewall and network engine used by Function 10 (pmin-warden)",
+    "function": 10,
+    "audience": "user",
+    "requires": [
+      "pmin-contracts",
+      "pmin-tools"
+    ],
+    "status": "v0"
+  },
+  {
+    "name": "pmin-pulse",
+    "module": "github.com/CurtisD4q/pmin-pulse",
+    "tier": "function",
+    "function": 7,
+    "slug": "processes",
+    "group": "Run and build",
+    "title": "Manage processes and resources. Start, background, pause, and kill programs, and check CPU, memory, and disk use.",
+    "audience": "user",
+    "requires": [
+      "pmin-base",
+      "pmin-contracts",
+      "pmin-kit",
+      "pmin-sys",
+      "pmin-tools"
+    ],
+    "status": "v0"
+  },
+  {
+    "name": "pmin-quill",
+    "module": "github.com/CurtisD4q/pmin-quill",
+    "tier": "function",
+    "function": 3,
+    "slug": "edit",
+    "group": "Work with files and text",
+    "title": "Edit text and config. Change code, config files, and scripts without leaving the terminal.",
+    "audience": "user",
+    "requires": [
+      "pmin-base",
+      "pmin-contracts",
+      "pmin-kit",
+      "pmin-sys",
+      "pmin-tools"
+    ],
+    "testRequires": [
+      "pmin-formats"
+    ],
+    "status": "v0"
+  },
+  {
+    "name": "pmin-scan",
+    "module": "github.com/CurtisD4q/pmin-scan",
+    "tier": "engine",
+    "summary": "Disk engine used by Function 7 and pmin-diskmap",
+    "function": 7,
+    "audience": "user",
+    "requires": [
+      "pmin-contracts",
+      "pmin-sys"
     ],
     "status": "v0"
   },
@@ -195,6 +563,40 @@
     "status": "v0"
   },
   {
+    "name": "pmin-warden",
+    "module": "github.com/CurtisD4q/pmin-warden",
+    "tier": "function",
+    "function": 10,
+    "slug": "security",
+    "group": "Manage the system",
+    "title": "Manage users, permissions, and security. Control who can access what, and configure firewalls and network settings.",
+    "audience": "user",
+    "requires": [
+      "pmin-base",
+      "pmin-contracts",
+      "pmin-kit",
+      "pmin-tools"
+    ],
+    "testRequires": [
+      "pmin-netfilter"
+    ],
+    "status": "v0"
+  },
+  {
+    "name": "pmin-wrap",
+    "module": "github.com/CurtisD4q/pmin-wrap/v2",
+    "tier": "wrap",
+    "summary": "Opens any command-line program as a form: Store, standalone copies, HandleArgs and the ui screens, used by pmin-hub",
+    "audience": "user",
+    "requires": [
+      "pmin-base",
+      "pmin-kit",
+      "pmin-sys",
+      "pmin-tools"
+    ],
+    "status": "v2"
+  },
+  {
     "name": "susynth",
     "module": "github.com/susynth/susynth",
     "tier": "example",
@@ -205,7 +607,6 @@
       "pmin-contracts",
       "pmin-kit",
       "pmin-media",
-      "pmin-sys",
       "pmin-tools"
     ],
     "status": "v0"
