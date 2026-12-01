@@ -32,6 +32,10 @@ on:
         description: GOOS/GOARCH pairs (space-separated); empty for Linux and macOS on amd64 and arm64
         type: string
         default: ""
+      helpers:
+        description: Other commands the program runs, each built from ./cmd/<helper> and shipped beside it (space-separated)
+        type: string
+        default: ""
     secrets:
       MINT_READ_TOKEN:
         description: A read-only token for the private pmin repositories, so Go can fetch them
@@ -72,6 +76,7 @@ jobs:
         env:
           NAME: ${{ inputs.name }}
           FILES: ${{ inputs.files }}
+          HELPERS: ${{ inputs.helpers }}
           TARGETS: ${{ inputs.targets }}
         run: |
           [ -n "$TARGETS" ] || unset TARGETS
