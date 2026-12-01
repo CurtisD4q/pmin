@@ -101,8 +101,9 @@ jobs:
           token: ${{ secrets.MINT_READ_TOKEN }}
       - if: inputs.beside != '' && inputs.beside-env != ''
         run: echo "${{ inputs.beside-env }}=$PWD/.beside/${{ inputs.beside }}" >> "$GITHUB_ENV"
+      # vendor/ is other people's code, copied as it is: not ours to format
       - name: gofmt
-        run: test -z "$(gofmt -l $(git ls-files '*.go'))"
+        run: test -z "$(gofmt -l $(git ls-files '*.go' ':!:vendor/'))"
       - run: go vet ./...
       - run: go test ${{ inputs.race && '-race' || '' }} ./...
       - name: More checks
