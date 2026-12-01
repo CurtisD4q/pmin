@@ -20,21 +20,8 @@ One per core function: the primary axis.
 
 | # | Module | Function | Requires |
 | --- | --- | --- | --- |
-| 1 | pmin-atlas | Navigate and manage files. Move, copy, rename, delete, find, and compress files and directories. | pmin-base, pmin-contracts, pmin-kit, pmin-sys, pmin-tools |
-| 2 | pmin-lens | Search and read text and data. View, filter, and summarize files and logs, from a short config to a multi-gigabyte dataset. | pmin-base, pmin-contracts, pmin-kit, pmin-tools |
-| 3 | pmin-quill | Edit text and config. Change code, config files, and scripts without leaving the terminal. | pmin-base, pmin-contracts, pmin-kit, pmin-sys, pmin-tools |
-| 4 | pmin-conduit | Combine tools with pipes and redirection. Chain small commands so the output of one becomes the input of the next. | pmin-base, pmin-contracts, pmin-kit, pmin-tools |
-| 5 | pmin-loom | Automate with scripts and schedules. Save repeatable work as shell scripts and run it on a timer or trigger. | pmin-base, pmin-contracts, pmin-kit, pmin-tools |
-| 6 | pmin-forge | Write, build, and run code. Compile, test, and debug programs, and run scripts and jobs. | pmin-base, pmin-contracts, pmin-kit, pmin-tools |
-| 7 | pmin-pulse | Manage processes and resources. Start, background, pause, and kill programs, and check CPU, memory, and disk use. | pmin-base, pmin-contracts, pmin-kit, pmin-sys, pmin-tools |
 | 8 | pmin-engine | Run services and containers. Start servers, databases, and containers, and manage how they run. | pmin-contracts, pmin-kit, pmin-tools |
-| 9 | pmin-depot | Install and manage software. Add, update, and remove packages and libraries, and pin versions. | pmin-base, pmin-contracts, pmin-kit, pmin-tools |
-| 10 | pmin-warden | Manage users, permissions, and security. Control who can access what, and configure firewalls and network settings. | pmin-base, pmin-contracts, pmin-kit, pmin-tools |
-| 11 | pmin-lookout | Monitor and troubleshoot. Read logs, diagnose faults, and test networks and system health. | pmin-base, pmin-contracts, pmin-kit, pmin-sys, pmin-tools |
 | 12 | pmin-bridge | Connect to other machines. Log in to remote servers, clusters, and devices over SSH or serial. | pmin-contracts, pmin-kit, pmin-tools |
-| 13 | pmin-courier | Transfer and fetch data. Download, upload, and sync files between machines and from the web. | pmin-base, pmin-contracts, pmin-kit, pmin-tools |
-| 14 | pmin-ledger | Track and share code. Version your work and collaborate with Git. | pmin-base, pmin-contracts, pmin-kit, pmin-tools |
-| 15 | pmin-hearth | Get help and tailor your environment. Use man pages and --help, and set up aliases, prompts, and shell config. | pmin-contracts, pmin-kit, pmin-tools |
 
 ## Engines
 
@@ -42,21 +29,8 @@ Libraries that each do one job well; a program plugs them into the function modu
 
 | Repository | What it is | Requires |
 | --- | --- | --- |
-| pmin-formats | Settings-file formats engine used by Function 3 (pmin-quill) | pmin-contracts, pmin-sys |
-| pmin-help | Help engine used by Function 15 (pmin-hearth): manual pages and --help | pmin-contracts, pmin-sys |
-| pmin-jobhealth | Job-health engine used by Function 5 (pmin-loom) | pmin-contracts |
 | pmin-media | Sound-file engine: reads WAV and FLAC, and what a sound file holds, for programs and Function 2 (pmin-lens) | pmin-contracts |
-| pmin-netfilter | Firewall and network engine used by Function 10 (pmin-warden) | pmin-contracts, pmin-tools |
-| pmin-scan | Disk engine used by Function 7 and pmin-diskmap | pmin-contracts, pmin-sys |
 | pmin-serial | Serial console engine used by Function 12 (pmin-bridge) | pmin-contracts |
-
-## Wrap pipeline
-
-Describe any command-line program and open it as a form.
-
-| Repository | What it is | Requires |
-| --- | --- | --- |
-| pmin-wrap | Opens any command-line program as a form: Store, standalone copies, HandleArgs and the ui screens, used by pmin-hub | pmin-base, pmin-kit, pmin-sys, pmin-tools |
 
 ## Industry frameworks
 
@@ -65,15 +39,6 @@ Add-ons to the function modules: specifications, conditions, contexts, rules and
 | Repository | What it is | Requires |
 | --- | --- | --- |
 | pmin-industries | The industry frameworks: add-ons to the function modules, one folder per industry | pmin-contracts, pmin-tools |
-
-## Programs
-
-Assemble the modules into something to run.
-
-| Repository | What it is | Requires |
-| --- | --- | --- |
-| pmin-diskmap | Disk map program, binary mint-dm | pmin-contracts, pmin-industries, pmin-kit, pmin-scan |
-| pmin-hub | One entry point that assembles the function modules | pmin-atlas, pmin-base, pmin-bridge, pmin-conduit, pmin-contracts, pmin-courier, pmin-depot, pmin-engine, pmin-forge, pmin-formats, pmin-hearth, pmin-help, pmin-industries, pmin-jobhealth, pmin-kit, pmin-ledger, pmin-lens, pmin-lookout, pmin-loom, pmin-netfilter, pmin-pulse, pmin-quill, pmin-serial, pmin-tools, pmin-warden, pmin-wrap |
 
 ## Front door
 
@@ -87,9 +52,7 @@ Programs made with these libraries. Each uses modules, engines and the foundatio
 
 | Repository | What it is | Requires |
 | --- | --- | --- |
-| cairn | A security workbench built with pmin: cases, scope, tools, intrusion checks and hardening | pmin-base, pmin-bridge, pmin-conduit, pmin-kit, pmin-lookout, pmin-netfilter, pmin-serial, pmin-tools, pmin-warden, pmin-wrap |
-| jobwatch | A backup and job health program built with pmin: Loom keeps the jobs, pmin-jobhealth judges them | pmin-jobhealth, pmin-kit, pmin-loom, pmin-tools |
-| susynth | A live-coding music instrument for the terminal, built with pmin-kit | pmin-base, pmin-contracts, pmin-kit, pmin-media, pmin-tools |
+| susynth | A live-coding music instrument for the terminal, built with pmin-kit | pmin-base, pmin-contracts, pmin-kit, pmin-media, pmin-sys, pmin-tools |
 
 ## Not started
 
@@ -107,3 +70,7 @@ Programs made with these libraries. Each uses modules, engines and the foundatio
 | pmin-appkit | Merged into pmin-wrap as the appkit package; kept as it was for pinned users (cairn); to be archived | - |
 | pmin-gen | Merged into pmin-wrap as the gen package; kept as it was for pinned users (cairn); to be archived | - |
 | pmin-spec | Merged into pmin-wrap as the spec package; kept as it was for pinned users (cairn); to be archived | - |
+
+## Missing
+
+Function modules with no pmin.json found: pmin-atlas, pmin-lens, pmin-quill, pmin-conduit, pmin-loom, pmin-forge, pmin-pulse, pmin-depot, pmin-warden, pmin-lookout, pmin-courier, pmin-ledger, pmin-hearth
