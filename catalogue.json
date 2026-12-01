@@ -433,6 +433,18 @@
     "status": "v0"
   },
   {
+    "name": "pmin-media",
+    "module": "github.com/CurtisD4q/pmin-media",
+    "tier": "engine",
+    "summary": "Sound-file engine: reads WAV and FLAC, and what a sound file holds, for programs and Function 2 (pmin-lens)",
+    "function": 2,
+    "audience": "user",
+    "requires": [
+      "pmin-contracts"
+    ],
+    "status": "v0"
+  },
+  {
     "name": "pmin-netfilter",
     "module": "github.com/CurtisD4q/pmin-netfilter",
     "tier": "engine",
@@ -588,10 +600,14 @@
     "name": "susynth",
     "module": "github.com/susynth/susynth",
     "tier": "example",
-    "summary": "A live-coding music instrument for the terminal, built with pmin's foundation helpers",
+    "summary": "A live-coding music instrument for the terminal, built with pmin-kit",
     "audience": "user",
     "requires": [
-      "pmin-base"
+      "pmin-base",
+      "pmin-contracts",
+      "pmin-kit",
+      "pmin-media",
+      "pmin-tools"
     ],
     "status": "v0"
   }

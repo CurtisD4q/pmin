@@ -45,6 +45,7 @@ Libraries that each do one job well; a program plugs them into the function modu
 | pmin-formats | Settings-file formats engine used by Function 3 (pmin-quill) | pmin-contracts, pmin-sys |
 | pmin-help | Help engine used by Function 15 (pmin-hearth): manual pages and --help | pmin-contracts, pmin-sys |
 | pmin-jobhealth | Job-health engine used by Function 5 (pmin-loom) | pmin-contracts |
+| pmin-media | Sound-file engine: reads WAV and FLAC, and what a sound file holds, for programs and Function 2 (pmin-lens) | pmin-contracts |
 | pmin-netfilter | Firewall and network engine used by Function 10 (pmin-warden) | pmin-contracts, pmin-tools |
 | pmin-scan | Disk engine used by Function 7 and pmin-diskmap | pmin-contracts, pmin-sys |
 | pmin-serial | Serial console engine used by Function 12 (pmin-bridge) | pmin-contracts |
@@ -88,7 +89,7 @@ Programs made with these libraries. Each uses modules, engines and the foundatio
 | --- | --- | --- |
 | cairn | A security workbench built with pmin: cases, scope, tools, intrusion checks and hardening | pmin-base, pmin-bridge, pmin-conduit, pmin-kit, pmin-lookout, pmin-netfilter, pmin-serial, pmin-tools, pmin-warden, pmin-wrap |
 | jobwatch | A backup and job health program built with pmin: Loom keeps the jobs, pmin-jobhealth judges them | pmin-jobhealth, pmin-kit, pmin-loom, pmin-tools |
-| susynth | A live-coding music instrument for the terminal, built with pmin's foundation helpers | pmin-base |
+| susynth | A live-coding music instrument for the terminal, built with pmin-kit | pmin-base, pmin-contracts, pmin-kit, pmin-media, pmin-tools |
 
 ## Not started
 
