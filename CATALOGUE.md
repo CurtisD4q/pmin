@@ -89,7 +89,7 @@ Programs made with these libraries. Each uses modules, engines and the foundatio
 | --- | --- | --- |
 | cairn | A security workbench built with pmin: cases, scope, tools, intrusion checks and hardening | pmin-base, pmin-bridge, pmin-conduit, pmin-kit, pmin-lookout, pmin-netfilter, pmin-serial, pmin-tools, pmin-warden, pmin-wrap |
 | jobwatch | A backup and job health program built with pmin: Loom keeps the jobs, pmin-jobhealth judges them | pmin-jobhealth, pmin-kit, pmin-loom, pmin-tools |
-| susynth | A live-coding music instrument for the terminal, built with pmin-kit | pmin-base, pmin-contracts, pmin-kit, pmin-media, pmin-tools |
+| susynth | A live-coding music instrument for the terminal, built with pmin-kit | pmin-base, pmin-contracts, pmin-kit, pmin-media, pmin-sys, pmin-tools |
 
 ## Not started
 
