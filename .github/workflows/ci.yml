@@ -12,7 +12,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: The shared workflow carries the current layering check
@@ -27,5 +27,11 @@ jobs:
           assert [x["number"] for x in i] == list(range(1, 13)), "industries"
           print("15 functions, 12 industries")
           PY
+      - name: Every action is pinned to an exact commit
+        # A tag such as @v7 can be moved to other code; a commit cannot.
+        run: |
+          bad=$(grep -nE '^\s*(- )?uses: ' .github/workflows/*.yml templates/program/*.yml |
+                grep -v 'CurtisD4q/pmin/' | grep -vE '@[0-9a-f]{40}( |$)' || true)
+          if [ -n "$bad" ]; then echo "$bad"; echo "Pin these to a commit, with the version in a comment."; exit 1; fi
       - name: Scripts compile
         run: python3 -m py_compile scripts/*.py
