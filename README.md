@@ -1,6 +1,22 @@
 # pmin (peppermint)
 
-The front door to peppermint: terminal interface libraries for business and enterprise work. This repository holds no library code. It holds the map: which repository does what, and how to add to them.
+The front door to peppermint: terminal programs for the work enterprise GUI software does, on Linux, and the libraries they are built from. This repository holds no library code. It holds the map: which repository does what, and how to add to them.
+
+## Where it runs
+
+- **Linux is the target.** Everything is written for it and tested on it, including under WSL.
+- **macOS is untested.** The programs are built for it and CI checks that they still compile, but nothing is run there. The parts that read the system or drive it (processes, services, packages, the firewall) use Linux's own tools and files, so expect those to do little on a Mac.
+- **Windows** is reached through WSL.
+
+## What the guardrails cover
+
+Every change a pmin program makes goes through one executor: it is described in plain words, previewed when it can be, agreed to by the person, run without a shell, and recorded. A change that cannot be recorded is refused, and the record is written before the change runs. An industry framework can add rules to that, and can never loosen one.
+
+That makes a pmin program the safe, recorded way to do the work. It does not make it the only way:
+
+- **A shell beside the program is not covered.** The guardrails stop mistakes made inside pmin. They do not stop a person who opens a terminal and types the command. An organisation that needs that closed uses its own controls for it (sudo rules, restricted shells, system auditing), with pmin as the tool people are given.
+- **The record covers what was done through pmin**, not everything done on the machine. It is a file the person can read and, with enough access, change; it is not yet tamper-evident.
+- **Rules are compiled in.** A framework is Go code in `pmin-industries`, so its rules hold for the programs built with it. A person's own additions today are the variables a framework defines.
 
 The library repositories are named `pmin-*`. Programs and folders on people's computers keep their names: the hub's command keeps its name (it is built from `cmd/mint-hub`), settings stay in folders such as `~/.config/mint-scan`, and `MINT_*` variables still work.
 
@@ -14,7 +30,7 @@ Two axes, weighted 70 / 30:
 Under both sits the foundation, in five layers: `pmin-base` (plain helpers), `pmin-sys` (reading the system), `pmin-kit` (screens), `pmin-tools` (doing things safely) and `pmin-contracts` (the shapes modules share). Modules use only the foundation, so none depends on another; programs such as `pmin-hub` connect them.
 
 - [CATALOGUE.md](CATALOGUE.md): every repository, by tier, with what it requires
-- [MATRIX.md](MATRIX.md): the 15 functions by the 12 industries, filled only where a framework has content
+- [MATRIX.md](MATRIX.md): the 15 functions by the 12 industries, filled only where a framework has content. A ● says a cell has content, not how much: many hold one rule or one check
 - [LAYERING.md](LAYERING.md): the modules that still use another module, until they have all moved to using only the foundation
 - [CONTRIBUTING.md](CONTRIBUTING.md): where a change goes
 
