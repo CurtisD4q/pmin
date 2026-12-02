@@ -30,6 +30,13 @@ def check(d):
         bad.append("no .github/workflows/release.yml")
     name = name or os.path.basename(os.path.abspath(d))
 
+    # A shared workflow called at @main runs whatever is on pmin's main the
+    # moment it starts; @v1 runs what was released as v1.
+    for wf in sorted(glob.glob(os.path.join(d, ".github", "workflows", "*.yml"))):
+        for ref in re.findall(r"CurtisD4q/pmin/\.github/workflows/[a-z]+\.yml@(\S+)", open(wf).read()):
+            if ref != "v1":
+                bad.append(f"{os.path.basename(wf)} calls pmin's workflow at @{ref}, not @v1")
+
     dist = os.path.join(d, "scripts", "dist.sh")
     if not os.path.exists(dist):
         bad.append("no scripts/dist.sh")

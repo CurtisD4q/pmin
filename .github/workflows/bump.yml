@@ -10,7 +10,7 @@
 #     pull-requests: write
 #   jobs:
 #     bump:
-#       uses: CurtisD4q/pmin/.github/workflows/bump.yml@main
+#       uses: CurtisD4q/pmin/.github/workflows/bump.yml@v1
 #       secrets: inherit
 #
 # It moves every github.com/CurtisD4q/pmin-* line in go.mod to that

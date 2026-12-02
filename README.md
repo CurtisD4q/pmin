@@ -102,6 +102,8 @@ Every program built on pmin installs the same way: one command downloads its lat
 | `scripts/new-program.py DIR --name NAME` | here | starts a new program with all of the above, or adds what an existing one lacks |
 | `scripts/check-program.py DIR...` | here | fails if a program is missing any of it |
 
+Programs call the shared workflows at `@v1`, not `@main`, so a release runs the workflow as it was when `v1` was set, and a change on `main` reaches them only when `v1` is moved to it: `git tag -f v1 <commit> && git push -f origin v1`, after CI has passed on that commit. Every action inside the workflows is pinned to an exact commit.
+
 ## Built with pmin
 
 `cairn` (security work) and `jobwatch` (backup and job health) are programs made with these libraries. They are left as they are for now and will be brought up to date with this layout later.

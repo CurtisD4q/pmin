@@ -54,7 +54,7 @@ on:
   pull_request:
 jobs:
   go:
-    uses: CurtisD4q/pmin/.github/workflows/go.yml@main
+    uses: CurtisD4q/pmin/.github/workflows/go.yml@v1
     secrets: inherit
 '''
 
