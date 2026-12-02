@@ -2,6 +2,22 @@
 
 The front door to peppermint: terminal programs for the work enterprise GUI software does, on Linux, and the libraries they are built from. This repository holds no library code. It holds the map: which repository does what, and how to add to them.
 
+## See it
+
+Two programs built from these libraries. Both install with one command and are public.
+
+**[cairn](https://github.com/CurtisD4q/cairn): a workbench for security testing.** A case says what may be tested. A scan aimed outside that scope is refused before anything is sent, and the case's log keeps the refusal beside the runs that were allowed.
+
+| Refused: the address is outside the case's scope | The record: the refusal, a run in scope, three read-only checks |
+| --- | --- |
+| ![A port scan at an address outside the scope is refused before nmap starts](https://raw.githubusercontent.com/CurtisD4q/cairn/main/screenshots/refused.png) | ![The audit log lists the refused run, a run in scope and three checks, each with its time and result](https://raw.githubusercontent.com/CurtisD4q/cairn/main/screenshots/auditlog.png) |
+
+**[susynth](https://github.com/CurtisD4q/susynth): an instrument for live-coding music.** Nothing like an administration tool, and built on the same screens: an editor, tracks, a piano roll and a mixing desk, redrawn as the music plays.
+
+![susynth playing: the editor, the tracks and the transport](https://raw.githubusercontent.com/CurtisD4q/susynth/main/screenshots/play.png)
+
+[jobwatch](https://github.com/CurtisD4q/jobwatch), which watches backup and sync jobs, is the third.
+
 ## Where it runs
 
 - **Linux is the target.** Everything is written for it and tested on it, including under WSL.
