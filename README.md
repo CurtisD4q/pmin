@@ -1,6 +1,17 @@
 # pmin (peppermint)
 
-The front door to peppermint: terminal programs for the work enterprise GUI software does, on Linux, and the libraries they are built from. This repository holds no library code. It holds the map: which repository does what, and how to add to them.
+Peppermint builds terminal programs that make expert system work safe and understandable: every action is explained in plain words, previewed, agreed to and recorded, in one self-contained program, on Linux. This is the work enterprise GUI software is bought for, done where the work already happens.
+
+A pmin program is one that:
+
+- **explains itself**: each choice in plain words, with the exact command it will run on screen;
+- **makes mistakes hard**: a change is previewed, agreed to and recorded before it runs, and what must not be touched is refused;
+- **carries the context**: what one step finds goes to the next, without retyping;
+- **needs nothing around it**: one program, no daemon, no database, one command to install.
+
+Windows, tabs, the mouse and pictures are means to that, not the aim: they are added where they make the work clearer.
+
+This repository holds no library code. It holds the map: which repository does what, and how to add to them.
 
 ## See it
 
@@ -138,7 +149,12 @@ Programs call the shared workflows at `@v1`, not `@main`, so a release runs the 
 
 ## Built with pmin
 
-`cairn` (security work) and `jobwatch` (backup and job health) are programs made with these libraries. They are left as they are for now and will be brought up to date with this layout later.
+- [cairn](https://github.com/CurtisD4q/cairn): a workbench for security testing, with a case, a scope and a log.
+- [jobwatch](https://github.com/CurtisD4q/jobwatch): whether backup and sync jobs are working, and whether they will keep working.
+- [susynth](https://github.com/CurtisD4q/susynth): an instrument for live-coding music. It is built on the screens (pmin-kit) and shows their range; it is not an administration tool and does not use the executor.
+- `mint-hub` (in pmin-hub): one program that opens every function module.
+
+All four are on the current libraries. A daily workflow in each program's repository opens a pull request when a library moves.
 
 ## Spearmint
 
