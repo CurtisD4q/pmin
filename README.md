@@ -9,7 +9,7 @@ A pmin program is one that:
 - **carries the context**: what one step finds goes to the next, without retyping;
 - **needs nothing around it**: one program, no daemon, no database, one command to install.
 
-Windows, tabs, the mouse and pictures are means to that, not the aim: they are added where they make the work clearer.
+Windows, tabs, the mouse and pictures are means to that, not the aim: they are added where they make the work clearer. The screens library has them now: pages that stay open like tabs, a pane zoomed or floating, the mouse, work carrying on in the background, a second program opened beside the first, charts, Markdown text, and the open pages remembered between runs ([pmin-kit](https://github.com/CurtisD4q/pmin-kit)).
 
 This repository holds no library code. It holds the map: which repository does what, and how to add to them.
 
@@ -42,7 +42,7 @@ Every change a pmin program makes goes through one executor: it is described in 
 That makes a pmin program the safe, recorded way to do the work. It does not make it the only way:
 
 - **A shell beside the program is not covered.** The guardrails stop mistakes made inside pmin. They do not stop a person who opens a terminal and types the command. An organisation that needs that closed uses its own controls for it (sudo rules, restricted shells, system auditing), with pmin as the tool people are given.
-- **The record covers what was done through pmin**, not everything done on the machine. It is a file the person can read and, with enough access, change; it is not yet tamper-evident.
+- **The record covers what was done through pmin**, not everything done on the machine. It is a file the person can read and, with enough access, change. It is tamper-evident: each line carries the hash of the line before it, so a changed or removed line is found and named (`prog audit verify`), and the record can be exported as CSV or syslog lines. The chain cannot by itself show the newest lines being cut off or the whole file being rewritten; keeping the last hash somewhere else (`prog audit head`) closes that.
 - **Rules are compiled in.** A framework is Go code in `pmin-industries`, so its rules hold for the programs built with it. A person's own additions today are the variables a framework defines.
 
 The library repositories are named `pmin-*`. Programs and folders on people's computers keep their names: the hub's command keeps its name (it is built from `cmd/mint-hub`), settings stay in folders such as `~/.config/mint-scan`, and `MINT_*` variables still work.
@@ -149,9 +149,9 @@ Programs call the shared workflows at `@v1`, not `@main`, so a release runs the 
 
 ## Built with pmin
 
-- [cairn](https://github.com/CurtisD4q/cairn): a workbench for security testing, with a case, a scope and a log.
-- [jobwatch](https://github.com/CurtisD4q/jobwatch): whether backup and sync jobs are working, and whether they will keep working.
-- [susynth](https://github.com/CurtisD4q/susynth): an instrument for live-coding music. It is built on the screens (pmin-kit) and shows their range; it is not an administration tool and does not use the executor.
+- [cairn](https://github.com/CurtisD4q/cairn): a workbench for security testing, with a case, a scope and a log. Its pages stay open as tabs, and a program can open beside it.
+- [jobwatch](https://github.com/CurtisD4q/jobwatch): whether backup and sync jobs are working, and whether they will keep working, with each job's run lengths as a chart.
+- [susynth](https://github.com/CurtisD4q/susynth): an instrument for live-coding music. It is built on the screens (pmin-kit) and shows their range; it is not an administration tool and does not use the executor. Any of its pages can open in a window of its own or in a pane beside it.
 - `mint-hub` (in pmin-hub): one program that opens every function module.
 
 All four are on the current libraries. A daily workflow in each program's repository opens a pull request when a library moves.
