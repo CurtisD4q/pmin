@@ -81,7 +81,11 @@ jobs:
         run: |
           [ -n "$TARGETS" ] || unset TARGETS
           VERSION="${GITHUB_REF_NAME#v}" sh scripts/dist.sh
+      # GitHub stores attestations only for public repositories (and for
+      # organisations' private ones). A private repository of a person's
+      # own releases without one; install.sh then goes by the checksum.
       - name: Attest how they were built
+        if: ${{ !github.event.repository.private }}
         uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
         with:
           subject-path: dist/*.tar.gz
