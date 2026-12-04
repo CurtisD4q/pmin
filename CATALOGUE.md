@@ -72,8 +72,9 @@ Assemble the modules into something to run.
 
 | Repository | What it is | Requires |
 | --- | --- | --- |
-| pmin-diskmap | Disk map program, binary mint-dm | min-contracts, pmin-industries, min-kit, min-scan |
-| pmin-hub | One entry point that assembles the function modules | min-atlas, min-base, min-bridge, min-conduit, min-contracts, min-courier, min-depot, min-engine, min-forge, min-formats, min-hearth, min-help, pmin-industries, min-jobhealth, min-kit, min-ledger, min-lens, min-lookout, min-loom, min-netfilter, min-pulse, min-quill, min-serial, min-tools, min-warden, min-wrap |
+| min-diskmap | Disk map program: min-dm, and pmin-dm with the industry frameworks | min-contracts, min-kit, min-scan |
+| min-hub | One entry point that assembles the function modules | min-atlas, min-base, min-bridge, min-conduit, min-contracts, min-courier, min-depot, min-engine, min-forge, min-formats, min-hearth, min-help, min-jobhealth, min-kit, min-ledger, min-lens, min-lookout, min-loom, min-netfilter, min-pulse, min-quill, min-serial, min-tools, min-warden, min-wrap |
+| pmin-apps | Peppermint's builds of the shared programs: pmin-hub and pmin-dm, with the industry frameworks plugged in | min-contracts, min-diskmap, min-hub, pmin-industries |
 
 ## Front door
 
