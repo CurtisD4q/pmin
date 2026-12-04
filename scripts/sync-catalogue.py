@@ -44,7 +44,8 @@ def gather(root):
     repos = []
     for name in sorted(os.listdir(root)):
         meta = os.path.join(root, name, "pmin.json")
-        if os.path.isfile(meta):
+        # Spearmint's repositories are in its own catalogue, in smin.
+        if os.path.isfile(meta) and not name.startswith("smin"):
             repos.append(load(meta))
     known = {r["name"] for r in repos}
     for e in load(os.path.join(HERE, "data", "extras.json")):
