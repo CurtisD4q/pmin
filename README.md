@@ -45,7 +45,7 @@ That makes a pmin program the safe, recorded way to do the work. It does not mak
 - **The record covers what was done through pmin**, not everything done on the machine. It is a file the person can read and, with enough access, change. It is tamper-evident: each line carries the hash of the line before it, so a changed or removed line is found and named (`prog audit verify`), and the record can be exported as CSV or syslog lines. The chain cannot by itself show the newest lines being cut off or the whole file being rewritten; keeping the last hash somewhere else (`prog audit head`) closes that.
 - **Rules are compiled in.** A framework is Go code in `pmin-industries`, so its rules hold for the programs built with it. A person's own additions today are the variables a framework defines.
 
-The library repositories are named `pmin-*`. Programs and folders on people's computers keep their names: the hub's command keeps its name (it is built from `cmd/mint-hub`), settings stay in folders such as `~/.config/mint-scan`, and `MINT_*` variables still work.
+The shared libraries (the foundation, the function modules, the engines and wrap) are named `min-*`, because Peppermint and Spearmint both build on them. Peppermint's own repositories keep `pmin-`: this map, `pmin-hub`, `pmin-diskmap` and `pmin-industries`. The names people see moved to min too: the hub's command is `min-hub`, settings are `MIN_*` variables and folders such as `~/.config/min-interfaces` and `~/.config/min-scan`. Nothing set up before the rename breaks: a `MIN_*` variable that is not set falls back to its `MINT_*` name, and an old folder (`mint-interfaces`, `mint-scan`, `mint-hub`) is used while it is the only one. Nothing is moved.
 
 ## How it is organised
 
@@ -152,13 +152,13 @@ Programs call the shared workflows at `@v1`, not `@main`, so a release runs the 
 - [cairn](https://github.com/CurtisD4q/cairn): a workbench for security testing, with a case, a scope and a log. Its pages stay open as tabs, and a program can open beside it.
 - [jobwatch](https://github.com/CurtisD4q/jobwatch): whether backup and sync jobs are working, and whether they will keep working, with each job's run lengths as a chart.
 - [susynth](https://github.com/CurtisD4q/susynth): an instrument for live-coding music. It is built on the screens (min-kit) and shows their range; it is not an administration tool and does not use the executor. Any of its pages can open in a window of its own or in a pane beside it.
-- `mint-hub` (in pmin-hub): one program that opens every function module.
+- `min-hub` (in pmin-hub): one program that opens every function module.
 
 All four are on the current libraries. A daily workflow in each program's repository opens a pull request when a library moves.
 
 ## Spearmint
 
-`smin-` is reserved for spearmint, a future family for tinkerers and experiments. Nothing is built there yet.
+`smin-` is reserved for spearmint, a future family for tinkerers and experiments, built on the same `min-*` libraries. Nothing is built there yet.
 
 ## Licence
 

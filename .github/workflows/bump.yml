@@ -13,7 +13,7 @@
 #       uses: CurtisD4q/pmin/.github/workflows/bump.yml@v1
 #       secrets: inherit
 #
-# It moves every github.com/CurtisD4q/pmin-* line in go.mod to that
+# It moves every github.com/CurtisD4q/min-*, pmin-* and smin-* line in go.mod to that
 # library's latest main, tidies, refreshes vendor/ if the program has one,
 # then builds, vets and tests. If anything changed it pushes the branch
 # pmin-bump and opens a pull request (or updates the one already open)
@@ -91,7 +91,7 @@ jobs:
           	go mod edit -json | python3 -c '
           import json, sys
           for r in json.load(sys.stdin).get("Require") or []:
-              if r["Path"].startswith("github.com/CurtisD4q/pmin-"):
+              if r["Path"].startswith(("github.com/CurtisD4q/min-", "github.com/CurtisD4q/pmin-", "github.com/CurtisD4q/smin-")):
                   print(r["Path"], r["Version"])'
           }
           before=$(pins)

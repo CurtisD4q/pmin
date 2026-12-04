@@ -36,7 +36,9 @@ import re
 import subprocess
 import sys
 
-FAMILY = re.compile(r"^github\.com/CurtisD4q/(pmin-[a-z]+)(/v\d+)?$")
+# The family: the shared min-* libraries and the pmin-* (Peppermint) and
+# smin-* (Spearmint) repositories built on them.
+FAMILY = re.compile(r"^github\.com/CurtisD4q/((?:p|s)?min-[a-z]+)(/v\d+)?$")
 # STRICT makes a module that requires another module fail. It was False
 # while the modules moved over to the rule (they were warnings then).
 STRICT = True
@@ -75,7 +77,7 @@ def code_modules(repo):
         raise SystemExit("go list ./...: " + out.stderr.strip())
     mods = set()
     for imp in out.stdout.split():
-        m = re.match(r"^github\.com/CurtisD4q/(pmin-[a-z]+)(/|$)", imp)
+        m = re.match(r"^github\.com/CurtisD4q/((?:p|s)?min-[a-z]+)(/|$)", imp)
         if m:
             mods.add(m.group(1))
     return mods

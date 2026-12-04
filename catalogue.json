@@ -26,27 +26,13 @@
     "summary": "A backup and job health program built with pmin: Loom keeps the jobs, min-jobhealth judges them",
     "audience": "user",
     "requires": [
+      "min-base",
       "min-jobhealth",
       "min-kit",
       "min-loom",
       "min-tools"
     ],
     "status": "v0"
-  },
-  {
-    "name": "mint-wrap-legacy",
-    "tier": "legacy",
-    "summary": "Frozen copy of the old single repository; nothing imports it; archived"
-  },
-  {
-    "name": "pmin",
-    "tier": "front-door",
-    "summary": "This repository: the catalogue, the matrix and how to contribute"
-  },
-  {
-    "name": "pmin-appkit",
-    "tier": "legacy",
-    "summary": "Merged into min-wrap as the appkit package; kept as it was for pinned users (cairn); to be archived"
   },
   {
     "name": "min-atlas",
@@ -94,11 +80,6 @@
       "min-serial"
     ],
     "status": "v0"
-  },
-  {
-    "name": "pmin-clock",
-    "tier": "empty",
-    "summary": "Licence only; purpose not decided yet"
   },
   {
     "name": "min-conduit",
@@ -165,21 +146,6 @@
     "status": "v0"
   },
   {
-    "name": "pmin-diskmap",
-    "module": "github.com/CurtisD4q/pmin-diskmap",
-    "tier": "program",
-    "summary": "Disk map program, binary mint-dm",
-    "function": 7,
-    "audience": "user",
-    "requires": [
-      "min-contracts",
-      "pmin-industries",
-      "min-kit",
-      "min-scan"
-    ],
-    "status": "v0"
-  },
-  {
     "name": "min-engine",
     "module": "github.com/CurtisD4q/min-engine",
     "tier": "function",
@@ -226,11 +192,6 @@
     "status": "v0"
   },
   {
-    "name": "pmin-gen",
-    "tier": "legacy",
-    "summary": "Merged into min-wrap as the gen package; kept as it was for pinned users (cairn); to be archived"
-  },
-  {
     "name": "min-hearth",
     "module": "github.com/CurtisD4q/min-hearth",
     "tier": "function",
@@ -259,73 +220,6 @@
     "requires": [
       "min-contracts",
       "min-sys"
-    ],
-    "status": "v0"
-  },
-  {
-    "name": "pmin-hub",
-    "module": "github.com/CurtisD4q/pmin-hub",
-    "tier": "program",
-    "summary": "One entry point that assembles the function modules",
-    "audience": "user",
-    "requires": [
-      "min-atlas",
-      "min-base",
-      "min-bridge",
-      "min-conduit",
-      "min-contracts",
-      "min-courier",
-      "min-depot",
-      "min-engine",
-      "min-forge",
-      "min-formats",
-      "min-hearth",
-      "min-help",
-      "pmin-industries",
-      "min-jobhealth",
-      "min-kit",
-      "min-ledger",
-      "min-lens",
-      "min-lookout",
-      "min-loom",
-      "min-netfilter",
-      "min-pulse",
-      "min-quill",
-      "min-serial",
-      "min-tools",
-      "min-warden",
-      "min-wrap"
-    ],
-    "status": "v0"
-  },
-  {
-    "name": "pmin-industries",
-    "module": "github.com/CurtisD4q/pmin-industries",
-    "tier": "frameworks",
-    "summary": "The industry frameworks: add-ons to the function modules, one folder per industry",
-    "audience": "user",
-    "requires": [
-      "min-contracts",
-      "min-tools"
-    ],
-    "testRequires": [
-      "min-atlas",
-      "min-bridge",
-      "min-conduit",
-      "min-courier",
-      "min-depot",
-      "min-engine",
-      "min-forge",
-      "min-formats",
-      "min-hearth",
-      "min-ledger",
-      "min-lens",
-      "min-lookout",
-      "min-loom",
-      "min-pulse",
-      "min-quill",
-      "min-scan",
-      "min-warden"
     ],
     "status": "v0"
   },
@@ -522,21 +416,6 @@
     "status": "v0"
   },
   {
-    "name": "pmin-since",
-    "tier": "empty",
-    "summary": "Licence only; purpose not decided yet"
-  },
-  {
-    "name": "pmin-spec",
-    "tier": "legacy",
-    "summary": "Merged into min-wrap as the spec package; kept as it was for pinned users (cairn); to be archived"
-  },
-  {
-    "name": "pmin-strata",
-    "tier": "empty",
-    "summary": "Licence only; purpose not decided yet"
-  },
-  {
     "name": "min-sys",
     "module": "github.com/CurtisD4q/min-sys",
     "tier": "foundation",
@@ -595,6 +474,128 @@
       "min-tools"
     ],
     "status": "v2"
+  },
+  {
+    "name": "mint-wrap-legacy",
+    "tier": "legacy",
+    "summary": "Frozen copy of the old single repository; nothing imports it; archived"
+  },
+  {
+    "name": "pmin",
+    "tier": "front-door",
+    "summary": "This repository: the catalogue, the matrix and how to contribute"
+  },
+  {
+    "name": "pmin-appkit",
+    "tier": "legacy",
+    "summary": "Merged into min-wrap as the appkit package; kept as it was for pinned users (cairn); to be archived"
+  },
+  {
+    "name": "pmin-clock",
+    "tier": "empty",
+    "summary": "Licence only; purpose not decided yet"
+  },
+  {
+    "name": "pmin-diskmap",
+    "module": "github.com/CurtisD4q/pmin-diskmap",
+    "tier": "program",
+    "summary": "Disk map program, binary mint-dm",
+    "function": 7,
+    "audience": "user",
+    "requires": [
+      "min-contracts",
+      "pmin-industries",
+      "min-kit",
+      "min-scan"
+    ],
+    "status": "v0"
+  },
+  {
+    "name": "pmin-gen",
+    "tier": "legacy",
+    "summary": "Merged into min-wrap as the gen package; kept as it was for pinned users (cairn); to be archived"
+  },
+  {
+    "name": "pmin-hub",
+    "module": "github.com/CurtisD4q/pmin-hub",
+    "tier": "program",
+    "summary": "One entry point that assembles the function modules",
+    "audience": "user",
+    "requires": [
+      "min-atlas",
+      "min-base",
+      "min-bridge",
+      "min-conduit",
+      "min-contracts",
+      "min-courier",
+      "min-depot",
+      "min-engine",
+      "min-forge",
+      "min-formats",
+      "min-hearth",
+      "min-help",
+      "pmin-industries",
+      "min-jobhealth",
+      "min-kit",
+      "min-ledger",
+      "min-lens",
+      "min-lookout",
+      "min-loom",
+      "min-netfilter",
+      "min-pulse",
+      "min-quill",
+      "min-serial",
+      "min-tools",
+      "min-warden",
+      "min-wrap"
+    ],
+    "status": "v0"
+  },
+  {
+    "name": "pmin-industries",
+    "module": "github.com/CurtisD4q/pmin-industries",
+    "tier": "frameworks",
+    "summary": "The industry frameworks: add-ons to the function modules, one folder per industry",
+    "audience": "user",
+    "requires": [
+      "min-contracts",
+      "min-tools"
+    ],
+    "testRequires": [
+      "min-atlas",
+      "min-bridge",
+      "min-conduit",
+      "min-courier",
+      "min-depot",
+      "min-engine",
+      "min-forge",
+      "min-formats",
+      "min-hearth",
+      "min-ledger",
+      "min-lens",
+      "min-lookout",
+      "min-loom",
+      "min-pulse",
+      "min-quill",
+      "min-scan",
+      "min-warden"
+    ],
+    "status": "v0"
+  },
+  {
+    "name": "pmin-since",
+    "tier": "empty",
+    "summary": "Licence only; purpose not decided yet"
+  },
+  {
+    "name": "pmin-spec",
+    "tier": "legacy",
+    "summary": "Merged into min-wrap as the spec package; kept as it was for pinned users (cairn); to be archived"
+  },
+  {
+    "name": "pmin-strata",
+    "tier": "empty",
+    "summary": "Licence only; purpose not decided yet"
   },
   {
     "name": "susynth",
