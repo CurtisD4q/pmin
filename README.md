@@ -141,8 +141,8 @@ Every program built on pmin installs the same way: one command downloads its lat
 | `selfinstall` | [min-base](https://github.com/CurtisD4q/min-base) | `prog install` and `prog uninstall`, one line in `main` |
 | `dist.sh`, `install.sh`, `Makefile`, `release.yml`, `bump.yml`, README section | `templates/program/` | build the archives; download, check and install; `make install`; a tag publishes a release |
 | shared release | `.github/workflows/release.yml` | what a program's release.yml calls |
-| shared bump | `.github/workflows/bump.yml` | what a program's bump.yml calls: each day it moves the program's pmin libraries to their latest main, checks it, and opens a pull request if anything changed |
-| `scripts/new-program.py DIR --name NAME` | here | starts a new program with all of the above, or adds what an existing one lacks |
+| shared bump | `.github/workflows/bump.yml` | what a program's bump.yml calls: each day it moves the program's min-, pmin- and smin- libraries to their latest main, checks it, and opens a pull request if anything changed |
+| `scripts/new-program.py DIR --name NAME [--family min\|pmin\|smin]` | here | starts a new program with all of the above and its `pmin.json`, or adds what an existing one lacks. `--family` names the repository `min-`, `pmin-` or `smin-NAME`; the command stays `NAME` |
 | `scripts/check-program.py DIR...` | here | fails if a program is missing any of it |
 
 Programs call the shared workflows at `@v1`, not `@main`, so a release runs the workflow as it was when `v1` was set, and a change on `main` reaches them only when `v1` is moved to it: `git tag -f v1 <commit> && git push -f origin v1`, after CI has passed on that commit. Every action inside the workflows is pinned to an exact commit.

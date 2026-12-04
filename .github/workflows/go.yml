@@ -242,11 +242,18 @@ jobs:
               # min- repository never requires one family's own repositories (pmin-
               # or smin-), in its code or its tests. A family plugs its own parts in
               # from outside (as pmin-apps does for min-hub).
+              # And the two families stay apart: Spearmint never requires Peppermint's
+              # own repositories, nor Peppermint Spearmint's.
               if own.startswith("min-"):
                   for name in sorted(direct):
                       if name.startswith(("pmin-", "smin-")):
                           family = "Peppermint" if name.startswith("pmin-") else "Spearmint"
                           problems.append(f"{own} is shared (min-), so it may not require {name}, which is {family}'s own")
+              for mine, theirs, who in (("smin-", "pmin-", "Peppermint"), ("pmin-", "smin-", "Spearmint")):
+                  if own.startswith(mine):
+                      for name in sorted(direct):
+                          if name.startswith(theirs):
+                              problems.append(f"{own} may not require {name}, which is {who}'s own: share it as a min- repository instead")
               code = code_modules(repo) - {own}
               code_direct = {n for n in direct if n in code}
               test_only = set(direct) - code_direct
