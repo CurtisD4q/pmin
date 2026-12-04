@@ -10,6 +10,8 @@
   pmin  Peppermint's own (commercial use)      pmin-NAME
   smin  Spearmint's own (personal workflow)    smin-NAME
 
+A smin program gets the GNU GPL v3 licence; the others Apache 2.0.
+
 The command keeps the short name: --name vault --family smin makes the
 repository and module smin-vault, with the command vault. Without
 --family the repository is called NAME, as before.
@@ -148,7 +150,9 @@ def main():
         write(os.path.join(d, "cmd", a.name, "main.go"), MAIN.format(name=a.name, files=files_go, kind=FAMILIES.get(a.family, "a Mint program")), a.force)
         write(os.path.join(d, "README.md"), f"# {repo}\n\nWhat {a.name} does, in a sentence.\n\n{readme}", a.force)
         write(os.path.join(d, "pmin.json"), pmin_json(repo, a.family), a.force)
-        write(os.path.join(d, "LICENSE"), open(os.path.join(HERE, "..", "LICENSE")).read(), a.force)
+        # Spearmint's programs are GNU GPL v3; the others Apache 2.0, as pmin.
+        lic = os.path.join(TPL, "LICENSE-GPL-3.0") if a.family == "smin" else os.path.join(HERE, "..", "LICENSE")
+        write(os.path.join(d, "LICENSE"), open(lic).read(), a.force)
         write(os.path.join(d, ".github", "workflows", "ci.yml"), CI, a.force)
         print(f"\nNext: cd {d} && GOPRIVATE='github.com/CurtisD4q/*' go mod tidy && make install")
         if a.family == "smin":
