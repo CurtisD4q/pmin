@@ -96,8 +96,22 @@ jobs:
           }
           before=$(pins)
           [ -n "$before" ] || exit 0
-          # shellcheck disable=SC2046
-          GOFLAGS=-mod=mod go get $(echo "$before" | awk '{print $1 "@main"}') >&2
+          # Each library's latest main is looked up on its own, outside this
+          # module, and set with go mod edit. go get would first read the
+          # versions go.mod has now, and a version from before a rename
+          # (pmin-kit to min-kit, say) declares the old path, so go get
+          # would refuse it and nothing would move.
+          scratch=$(mktemp -d)
+          echo "$before" | while read -r mod _; do
+          	ver=$(cd "$scratch" && GOFLAGS= go mod download -json "$mod@main" | python3 -c 'import json, sys; print(json.load(sys.stdin).get("Version", ""))')
+          	if [ -n "$ver" ]; then
+          		go mod edit -require="$mod@$ver"
+          	else
+          		echo "could not find the latest main of $mod" >&2
+          		exit 1
+          	fi
+          done
+          rm -rf "$scratch"
           GOFLAGS=-mod=mod go mod tidy >&2
           if [ -d vendor ]; then
           	GOFLAGS=-mod=mod go mod vendor >&2
