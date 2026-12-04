@@ -45,7 +45,7 @@ That makes a pmin program the safe, recorded way to do the work. It does not mak
 - **The record covers what was done through pmin**, not everything done on the machine. It is a file the person can read and, with enough access, change. It is tamper-evident: each line carries the hash of the line before it, so a changed or removed line is found and named (`prog audit verify`), and the record can be exported as CSV or syslog lines. The chain cannot by itself show the newest lines being cut off or the whole file being rewritten; keeping the last hash somewhere else (`prog audit head`) closes that.
 - **Rules are compiled in.** A framework is Go code in `pmin-industries`, so its rules hold for the programs built with it. A person's own additions today are the variables a framework defines.
 
-The shared libraries (the foundation, the function modules, the engines and wrap) are named `min-*`, because Peppermint and Spearmint both build on them. Peppermint's own repositories keep `pmin-`: this map, `pmin-hub`, `pmin-diskmap` and `pmin-industries`. The names people see moved to min too: the hub's command is `min-hub`, settings are `MIN_*` variables and folders such as `~/.config/min-interfaces` and `~/.config/min-scan`. Nothing set up before the rename breaks: a `MIN_*` variable that is not set falls back to its `MINT_*` name, and an old folder (`mint-interfaces`, `mint-scan`, `mint-hub`) is used while it is the only one. Nothing is moved.
+Names say who a repository is for. `min-` is the core foundation, and anything Peppermint uses now that Spearmint could use later: the foundation, the function modules, the engines, wrap, and the shared programs `min-hub` and `min-diskmap`. `pmin-` is only what makes sense solely for commercial and enterprise use: this map, `pmin-industries` (the twelve frameworks) and `pmin-apps` (Peppermint's builds of the shared programs, `pmin-hub` and `pmin-dm`, with those frameworks plugged in). `smin-` is only what makes sense solely for Spearmint. A `min-` repository never requires a `pmin-` or `smin-` one: the shared programs know no family's frameworks, and each family plugs its own in. The names people see moved to min too: the hub's command is `min-hub`, the disk map's `min-dm`, settings are `MIN_*` variables and folders such as `~/.config/min-interfaces` and `~/.config/min-scan`. Nothing set up before the rename breaks: a `MIN_*` variable that is not set falls back to its `MINT_*` name, and an old folder (`mint-interfaces`, `mint-scan`, `mint-hub`) is used while it is the only one. Nothing is moved.
 
 ## How it is organised
 
@@ -54,7 +54,7 @@ Two axes, weighted 70 / 30:
 - **Function modules (70, the primary axis).** One repository for each of the 15 core functions below. Every repository, README, catalogue entry and CI check is keyed by function first. Logic that two industries need goes into the function module.
 - **Industry frameworks (30, the secondary axis).** Add-ons to the function modules, one per industry, kept in `pmin-industries`. A framework holds specifications, conditions, contexts, rules and variables for its industry. It runs nothing itself: everything still goes through the modules' one executor, with its previews, agreement and audit record.
 
-Under both sits the foundation, in five layers: `min-base` (plain helpers), `min-sys` (reading the system), `min-kit` (screens), `min-tools` (doing things safely) and `min-contracts` (the shapes modules share). Modules use only the foundation, so none depends on another; programs such as `pmin-hub` connect them.
+Under both sits the foundation, in five layers: `min-base` (plain helpers), `min-sys` (reading the system), `min-kit` (screens), `min-tools` (doing things safely) and `min-contracts` (the shapes modules share). Modules use only the foundation, so none depends on another; programs such as `min-hub` connect them.
 
 - [CATALOGUE.md](CATALOGUE.md): every repository, by tier, with what it requires
 - [MATRIX.md](MATRIX.md): the 15 functions by the 12 industries, filled only where a framework has content. A ● says a cell has content, not how much: many hold one rule or one check
@@ -152,9 +152,11 @@ Programs call the shared workflows at `@v1`, not `@main`, so a release runs the 
 - [cairn](https://github.com/CurtisD4q/cairn): a workbench for security testing, with a case, a scope and a log. Its pages stay open as tabs, and a program can open beside it.
 - [jobwatch](https://github.com/CurtisD4q/jobwatch): whether backup and sync jobs are working, and whether they will keep working, with each job's run lengths as a chart.
 - [susynth](https://github.com/CurtisD4q/susynth): an instrument for live-coding music. It is built on the screens (min-kit) and shows their range; it is not an administration tool and does not use the executor. Any of its pages can open in a window of its own or in a pane beside it.
-- `min-hub` (in pmin-hub): one program that opens every function module.
+- [min-hub](https://github.com/CurtisD4q/min-hub): one program that opens every function module.
+- [min-diskmap](https://github.com/CurtisD4q/min-diskmap): `min-dm`, a map of what is filling a disk.
+- [pmin-apps](https://github.com/CurtisD4q/pmin-apps): `pmin-hub` and `pmin-dm`, the two above with Peppermint's industry frameworks plugged in.
 
-All four are on the current libraries. A daily workflow in each program's repository opens a pull request when a library moves.
+All of them are on the current libraries. A daily workflow in each program's repository opens a pull request when a library moves.
 
 ## Spearmint
 
