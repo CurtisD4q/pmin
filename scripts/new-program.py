@@ -89,8 +89,9 @@ def pmin_json(repo, family):
     return json.dumps(meta, indent=2) + "\n"
 
 
-def fill(text, name, files, targets):
-    return text.replace("@NAME@", name).replace("@FILES@", files).replace("@TARGETS@", targets)
+def fill(text, name, files, targets, repo=None):
+    # @REPO@ is the repository (family-NAME), @NAME@ the command.
+    return text.replace("@REPO@", repo or name).replace("@NAME@", name).replace("@FILES@", files).replace("@TARGETS@", targets)
 
 
 def write(path, text, force, mode=0o644, note=None):
@@ -134,7 +135,7 @@ def main():
     shutil.copyfile(os.path.join(TPL, "dist.sh"), dist)
     os.chmod(dist, 0o755)
     print(f"wrote     {dist}")
-    write(os.path.join(d, "install.sh"), fill(tpl("install.sh"), a.name, a.files, a.targets), True, 0o755)
+    write(os.path.join(d, "install.sh"), fill(tpl("install.sh"), a.name, a.files, a.targets, repo), True, 0o755)
     targets_line = a.targets or DEFAULT_TARGETS
     mk = fill(tpl("Makefile"), a.name, a.files, a.targets).replace(
         "TARGETS ?= " + DEFAULT_TARGETS, "TARGETS ?= " + targets_line)
@@ -143,7 +144,7 @@ def main():
     write(os.path.join(d, ".github", "workflows", "release.yml"), fill(tpl("release.yml"), a.name, a.files, a.targets), a.force)
     write(os.path.join(d, ".github", "workflows", "bump.yml"), tpl("bump.yml"), a.force)
 
-    readme = fill(tpl("README-install.md"), a.name, a.files, a.targets)
+    readme = fill(tpl("README-install.md"), a.name, a.files, a.targets, repo)
     if new:
         files_go = "nil" if not a.files else "[]string{" + ", ".join(f'"{f}"' for f in a.files.split()) + "}"
         write(os.path.join(d, "go.mod"), f"module github.com/CurtisD4q/{repo}\n\ngo 1.21\n", a.force)

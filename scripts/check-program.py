@@ -10,6 +10,7 @@ release workflow that calls pmin's, `install`/`uninstall` handled in its
 main, or a README that says how to install, uninstall and build over SSH.
 scripts/new-program.py adds most of these.
 """
+import json
 import glob, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -44,7 +45,12 @@ def check(d):
         bad.append("scripts/dist.sh differs from pmin/templates/program/dist.sh")
 
     inst = os.path.join(d, "install.sh")
-    want = open(os.path.join(TPL, "install.sh")).read().replace("@NAME@", name)
+    # The repository, from pmin.json (smin-vault's command is vault).
+    repo = name
+    meta = os.path.join(d, "pmin.json")
+    if os.path.exists(meta):
+        repo = json.load(open(meta)).get("name") or name
+    want = open(os.path.join(TPL, "install.sh")).read().replace("@REPO@", repo).replace("@NAME@", name)
     if not os.path.exists(inst):
         bad.append("no install.sh")
     else:
