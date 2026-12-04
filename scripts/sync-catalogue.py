@@ -21,7 +21,7 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 TIERS = [
-    ("foundation", "Foundation", "The five layers every module builds on, and the only thing a module may use: 1 pmin-base, 2 pmin-sys, 3 pmin-kit, 4 pmin-tools, 5 pmin-contracts."),
+    ("foundation", "Foundation", "The five layers every module builds on, and the only thing a module may use: 1 min-base, 2 min-sys, 3 min-kit, 4 min-tools, 5 min-contracts."),
     ("function", "Function modules", "One per core function: the primary axis."),
     ("engine", "Engines", "Libraries that each do one job well; a program plugs them into the function modules."),
     ("wrap", "Wrap pipeline", "Describe any command-line program and open it as a form."),
@@ -59,7 +59,7 @@ def cells(root, functions, industries):
     for ind in industries:
         for fn in functions:
             code = fn["module"].split("-", 1)[1]
-            # pmin-scan is the disk engine under Function 7, so a
+            # min-scan is the disk engine under Function 7, so a
             # framework's scan places count there.
             codes = [code] + (["scan"] if fn["number"] == 7 else [])
             if any(os.path.isdir(os.path.join(base, ind["slug"], c)) for c in codes):
@@ -107,7 +107,7 @@ def layering_md(repos):
     foundation; programs wire them together. This list should end empty."""
     tier = {r["name"]: r.get("tier") for r in repos}
     out = ["# Layering", "",
-           "Modules (function, engine, wrap and frameworks) may use only the foundation: pmin-base, pmin-sys, pmin-kit, pmin-tools and pmin-contracts. Programs wire modules together. This file lists every module that still requires another module; it is written by `scripts/sync-catalogue.py` and should end empty.", ""]
+           "Modules (function, engine, wrap and frameworks) may use only the foundation: min-base, min-sys, min-kit, min-tools and min-contracts. Programs wire modules together. This file lists every module that still requires another module; it is written by `scripts/sync-catalogue.py` and should end empty.", ""]
     rows = []
     for r in sorted(repos, key=lambda r: r["name"]):
         if r.get("tier") not in MODULE_TIERS:

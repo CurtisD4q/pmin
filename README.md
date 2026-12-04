@@ -9,7 +9,7 @@ A pmin program is one that:
 - **carries the context**: what one step finds goes to the next, without retyping;
 - **needs nothing around it**: one program, no daemon, no database, one command to install.
 
-Windows, tabs, the mouse and pictures are means to that, not the aim: they are added where they make the work clearer. The screens library has them now: pages that stay open like tabs, a pane zoomed or floating, the mouse, work carrying on in the background, a second program opened beside the first, charts, Markdown text, and the open pages remembered between runs ([pmin-kit](https://github.com/CurtisD4q/pmin-kit)).
+Windows, tabs, the mouse and pictures are means to that, not the aim: they are added where they make the work clearer. The screens library has them now: pages that stay open like tabs, a pane zoomed or floating, the mouse, work carrying on in the background, a second program opened beside the first, charts, Markdown text, and the open pages remembered between runs ([min-kit](https://github.com/CurtisD4q/min-kit)).
 
 This repository holds no library code. It holds the map: which repository does what, and how to add to them.
 
@@ -54,7 +54,7 @@ Two axes, weighted 70 / 30:
 - **Function modules (70, the primary axis).** One repository for each of the 15 core functions below. Every repository, README, catalogue entry and CI check is keyed by function first. Logic that two industries need goes into the function module.
 - **Industry frameworks (30, the secondary axis).** Add-ons to the function modules, one per industry, kept in `pmin-industries`. A framework holds specifications, conditions, contexts, rules and variables for its industry. It runs nothing itself: everything still goes through the modules' one executor, with its previews, agreement and audit record.
 
-Under both sits the foundation, in five layers: `pmin-base` (plain helpers), `pmin-sys` (reading the system), `pmin-kit` (screens), `pmin-tools` (doing things safely) and `pmin-contracts` (the shapes modules share). Modules use only the foundation, so none depends on another; programs such as `pmin-hub` connect them.
+Under both sits the foundation, in five layers: `min-base` (plain helpers), `min-sys` (reading the system), `min-kit` (screens), `min-tools` (doing things safely) and `min-contracts` (the shapes modules share). Modules use only the foundation, so none depends on another; programs such as `pmin-hub` connect them.
 
 - [CATALOGUE.md](CATALOGUE.md): every repository, by tier, with what it requires
 - [MATRIX.md](MATRIX.md): the 15 functions by the 12 industries, filled only where a framework has content. A ● says a cell has content, not how much: many hold one rule or one check
@@ -68,26 +68,26 @@ Both generated files come from each repository's `pmin.json` and from `data/`; r
 | # | Function | Module |
 | --- | --- | --- |
 | | **Work with files and text** | |
-| 1 | Navigate and manage files. Move, copy, rename, delete, find, and compress files and directories. | pmin-atlas |
-| 2 | Search and read text and data. View, filter, and summarize files and logs, from a short config to a multi-gigabyte dataset. | pmin-lens |
-| 3 | Edit text and config. Change code, config files, and scripts without leaving the terminal. | pmin-quill |
+| 1 | Navigate and manage files. Move, copy, rename, delete, find, and compress files and directories. | min-atlas |
+| 2 | Search and read text and data. View, filter, and summarize files and logs, from a short config to a multi-gigabyte dataset. | min-lens |
+| 3 | Edit text and config. Change code, config files, and scripts without leaving the terminal. | min-quill |
 | | **Compose and automate** | |
-| 4 | Combine tools with pipes and redirection. Chain small commands so the output of one becomes the input of the next. | pmin-conduit |
-| 5 | Automate with scripts and schedules. Save repeatable work as shell scripts and run it on a timer or trigger. | pmin-loom |
+| 4 | Combine tools with pipes and redirection. Chain small commands so the output of one becomes the input of the next. | min-conduit |
+| 5 | Automate with scripts and schedules. Save repeatable work as shell scripts and run it on a timer or trigger. | min-loom |
 | | **Run and build** | |
-| 6 | Write, build, and run code. Compile, test, and debug programs, and run scripts and jobs. | pmin-forge |
-| 7 | Manage processes and resources. Start, background, pause, and kill programs, and check CPU, memory, and disk use. | pmin-pulse |
-| 8 | Run services and containers. Start servers, databases, and containers, and manage how they run. | pmin-engine |
+| 6 | Write, build, and run code. Compile, test, and debug programs, and run scripts and jobs. | min-forge |
+| 7 | Manage processes and resources. Start, background, pause, and kill programs, and check CPU, memory, and disk use. | min-pulse |
+| 8 | Run services and containers. Start servers, databases, and containers, and manage how they run. | min-engine |
 | | **Manage the system** | |
-| 9 | Install and manage software. Add, update, and remove packages and libraries, and pin versions. | pmin-depot |
-| 10 | Manage users, permissions, and security. Control who can access what, and configure firewalls and network settings. | pmin-warden |
-| 11 | Monitor and troubleshoot. Read logs, diagnose faults, and test networks and system health. | pmin-lookout |
+| 9 | Install and manage software. Add, update, and remove packages and libraries, and pin versions. | min-depot |
+| 10 | Manage users, permissions, and security. Control who can access what, and configure firewalls and network settings. | min-warden |
+| 11 | Monitor and troubleshoot. Read logs, diagnose faults, and test networks and system health. | min-lookout |
 | | **Reach out and collaborate** | |
-| 12 | Connect to other machines. Log in to remote servers, clusters, and devices over SSH or serial. | pmin-bridge |
-| 13 | Transfer and fetch data. Download, upload, and sync files between machines and from the web. | pmin-courier |
-| 14 | Track and share code. Version your work and collaborate with Git. | pmin-ledger |
+| 12 | Connect to other machines. Log in to remote servers, clusters, and devices over SSH or serial. | min-bridge |
+| 13 | Transfer and fetch data. Download, upload, and sync files between machines and from the web. | min-courier |
+| 14 | Track and share code. Version your work and collaborate with Git. | min-ledger |
 | | **Learn and customize** | |
-| 15 | Get help and tailor your environment. Use man pages and --help, and set up aliases, prompts, and shell config. | pmin-hearth |
+| 15 | Get help and tailor your environment. Use man pages and --help, and set up aliases, prompts, and shell config. | min-hearth |
 
 ## What a framework can add to each module
 
@@ -95,23 +95,23 @@ Every function module has an `Extension` type (in its `ext.go`) and a way to use
 
 | # | Module | A framework can add |
 | --- | --- | --- |
-| 1 | pmin-atlas | paths never to move, trash or delete |
-| 2 | pmin-lens | ready-made searches |
-| 3 | pmin-quill | settings that must not change, by file and key |
-| 4 | pmin-conduit | filters and source programs |
-| 5 | pmin-loom | recipe templates |
-| 6 | pmin-forge | kinds of project |
-| 7 | pmin-pulse | programs never to stop, end or reprioritise |
-| 8 | pmin-engine | sources of services and jobs |
-| 9 | pmin-depot | packages never to remove |
-| 10 | pmin-warden | an ssh hardening baseline |
-| 11 | pmin-lookout | checks and symptoms |
-| 12 | pmin-bridge | serial console presets |
-| 13 | pmin-courier | places never to mirror into |
-| 14 | pmin-ledger | branches never to delete, force-push or hard reset |
-| 15 | pmin-hearth | prompts (text only, never commands) |
+| 1 | min-atlas | paths never to move, trash or delete |
+| 2 | min-lens | ready-made searches |
+| 3 | min-quill | settings that must not change, by file and key |
+| 4 | min-conduit | filters and source programs |
+| 5 | min-loom | recipe templates |
+| 6 | min-forge | kinds of project |
+| 7 | min-pulse | programs never to stop, end or reprioritise |
+| 8 | min-engine | sources of services and jobs |
+| 9 | min-depot | packages never to remove |
+| 10 | min-warden | an ssh hardening baseline |
+| 11 | min-lookout | checks and symptoms |
+| 12 | min-bridge | serial console presets |
+| 13 | min-courier | places never to mirror into |
+| 14 | min-ledger | branches never to delete, force-push or hard reset |
+| 15 | min-hearth | prompts (text only, never commands) |
 
-pmin-scan, the disk engine under Function 7, takes a framework's known places as a places file.
+min-scan, the disk engine under Function 7, takes a framework's known places as a places file.
 
 ## The 12 target industries
 
@@ -138,7 +138,7 @@ Every program built on pmin installs the same way: one command downloads its lat
 
 | Piece | Where | Does |
 |---|---|---|
-| `selfinstall` | [pmin-base](https://github.com/CurtisD4q/pmin-base) | `prog install` and `prog uninstall`, one line in `main` |
+| `selfinstall` | [min-base](https://github.com/CurtisD4q/min-base) | `prog install` and `prog uninstall`, one line in `main` |
 | `dist.sh`, `install.sh`, `Makefile`, `release.yml`, `bump.yml`, README section | `templates/program/` | build the archives; download, check and install; `make install`; a tag publishes a release |
 | shared release | `.github/workflows/release.yml` | what a program's release.yml calls |
 | shared bump | `.github/workflows/bump.yml` | what a program's bump.yml calls: each day it moves the program's pmin libraries to their latest main, checks it, and opens a pull request if anything changed |
@@ -151,7 +151,7 @@ Programs call the shared workflows at `@v1`, not `@main`, so a release runs the 
 
 - [cairn](https://github.com/CurtisD4q/cairn): a workbench for security testing, with a case, a scope and a log. Its pages stay open as tabs, and a program can open beside it.
 - [jobwatch](https://github.com/CurtisD4q/jobwatch): whether backup and sync jobs are working, and whether they will keep working, with each job's run lengths as a chart.
-- [susynth](https://github.com/CurtisD4q/susynth): an instrument for live-coding music. It is built on the screens (pmin-kit) and shows their range; it is not an administration tool and does not use the executor. Any of its pages can open in a window of its own or in a pane beside it.
+- [susynth](https://github.com/CurtisD4q/susynth): an instrument for live-coding music. It is built on the screens (min-kit) and shows their range; it is not an administration tool and does not use the executor. Any of its pages can open in a window of its own or in a pane beside it.
 - `mint-hub` (in pmin-hub): one program that opens every function module.
 
 All four are on the current libraries. A daily workflow in each program's repository opens a pull request when a library moves.

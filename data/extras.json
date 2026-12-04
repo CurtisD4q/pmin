@@ -33,16 +33,16 @@
   {
     "name": "pmin-spec",
     "tier": "legacy",
-    "summary": "Merged into pmin-wrap as the spec package; kept as it was for pinned users (cairn); to be archived"
+    "summary": "Merged into min-wrap as the spec package; kept as it was for pinned users (cairn); to be archived"
   },
   {
     "name": "pmin-appkit",
     "tier": "legacy",
-    "summary": "Merged into pmin-wrap as the appkit package; kept as it was for pinned users (cairn); to be archived"
+    "summary": "Merged into min-wrap as the appkit package; kept as it was for pinned users (cairn); to be archived"
   },
   {
     "name": "pmin-gen",
     "tier": "legacy",
-    "summary": "Merged into pmin-wrap as the gen package; kept as it was for pinned users (cairn); to be archived"
+    "summary": "Merged into min-wrap as the gen package; kept as it was for pinned users (cairn); to be archived"
   }
 ]

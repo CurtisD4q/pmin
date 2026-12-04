@@ -33,7 +33,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/CurtisD4q/pmin-base/selfinstall"
+	"github.com/CurtisD4q/min-base/selfinstall"
 )
 
 // Version is set from the release tag by scripts/dist.sh.
