@@ -21,7 +21,7 @@
 set -eu
 
 name=@NAME@
-repo=CurtisD4q/@NAME@
+repo=CurtisD4q/@REPO@
 
 say() { printf '%s\n' "$*" >&2; }
 die() { say "install: $*"; exit 1; }
