@@ -238,6 +238,15 @@ jobs:
                       direct[m.group(1)] = r["Path"]
 
               own = meta["name"]
+              # The naming rule: min- is shared by Peppermint and Spearmint, so a
+              # min- repository never requires one family's own repositories (pmin-
+              # or smin-), in its code or its tests. A family plugs its own parts in
+              # from outside (as pmin-apps does for min-hub).
+              if own.startswith("min-"):
+                  for name in sorted(direct):
+                      if name.startswith(("pmin-", "smin-")):
+                          family = "Peppermint" if name.startswith("pmin-") else "Spearmint"
+                          problems.append(f"{own} is shared (min-), so it may not require {name}, which is {family}'s own")
               code = code_modules(repo) - {own}
               code_direct = {n for n in direct if n in code}
               test_only = set(direct) - code_direct
