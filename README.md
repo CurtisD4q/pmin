@@ -152,6 +152,7 @@ Programs call the shared workflows at `@v1`, not `@main`, so a release runs the 
 - [cairn](https://github.com/CurtisD4q/cairn): a workbench for security testing, with a case, a scope and a log. Its pages stay open as tabs, and a program can open beside it.
 - [jobwatch](https://github.com/CurtisD4q/jobwatch): whether backup and sync jobs are working, and whether they will keep working, with each job's run lengths as a chart.
 - [susynth](https://github.com/CurtisD4q/susynth): an instrument for live-coding music. It is built on the screens (min-kit) and shows their range; it is not an administration tool and does not use the executor. Any of its pages can open in a window of its own or in a pane beside it.
+- [susynth-glicol](https://github.com/CurtisD4q/susynth-glicol): susynth for the Glicol language. Glicol's own engine, compiled to WebAssembly, runs inside the program; each of its chains is a track on susynth's mixing desk.
 - [min-hub](https://github.com/CurtisD4q/min-hub): one program that opens every function module.
 - [min-diskmap](https://github.com/CurtisD4q/min-diskmap): `min-dm`, a map of what is filling a disk.
 - [pmin-apps](https://github.com/CurtisD4q/pmin-apps): `pmin-hub` and `pmin-dm`, the two above with Peppermint's industry frameworks plugged in.
