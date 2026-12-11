@@ -91,6 +91,7 @@ Programs made with these libraries. Each uses modules, engines and the foundatio
 | cairn | A security workbench built with pmin: cases, scope, tools, intrusion checks and hardening | min-base, min-bridge, min-conduit, min-kit, min-lookout, min-netfilter, min-serial, min-tools, min-warden, min-wrap |
 | jobwatch | A backup and job health program built with pmin: Loom keeps the jobs, min-jobhealth judges them | min-base, min-jobhealth, min-kit, min-loom, min-tools |
 | susynth | A live-coding music instrument for the terminal, built with min-kit | min-base, min-contracts, min-kit, min-media, min-sys, min-tools |
+| susynth-glicol | A terminal instrument for live-coding music in Glicol, built with min-kit | min-base, min-contracts, min-kit, min-media |
 
 ## Not started
 
