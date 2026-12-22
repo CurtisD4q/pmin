@@ -105,7 +105,9 @@ jobs:
       - name: gofmt
         run: test -z "$(gofmt -l $(git ls-files '*.go' ':!:vendor/'))"
       - run: go vet ./...
-      - run: go test ${{ inputs.race && '-race' || '' }} ./...
+      # Go gives each package 10 minutes; under the race detector on a slow
+      # runner the largest came within seconds of it.
+      - run: go test -timeout 20m ${{ inputs.race && '-race' || '' }} ./...
       # Linux is where pmin is tested. This only keeps the macOS build from
       # breaking unnoticed; nothing is run there.
       - name: Still builds for macOS
