@@ -23,7 +23,7 @@ Two programs built from these libraries. Both install with one command and are p
 | --- | --- |
 | ![A port scan at an address outside the scope is refused before nmap starts](https://raw.githubusercontent.com/CurtisD4q/cairn/main/screenshots/refused.png) | ![The audit log lists the refused run, a run in scope and three checks, each with its time and result](https://raw.githubusercontent.com/CurtisD4q/cairn/main/screenshots/auditlog.png) |
 
-**[susynth](https://github.com/CurtisD4q/susynth): an instrument for live-coding music.** Nothing like an administration tool, and built on the same screens: an editor, tracks, a piano roll and a mixing desk, redrawn as the music plays.
+**[susynth](https://github.com/CurtisD4q/susynth): an instrument for live-coding music in Glicol.** Nothing like an administration tool, and built on the same screens: an editor, tracks, a piano roll and a mixing desk, redrawn as the music plays.
 
 ![susynth playing: the editor, the tracks and the transport](https://raw.githubusercontent.com/CurtisD4q/susynth/main/screenshots/play.png)
 
@@ -151,7 +151,7 @@ Programs call the shared workflows at `@v1`, not `@main`, so a release runs the 
 
 - [cairn](https://github.com/CurtisD4q/cairn): a workbench for security testing, with a case, a scope and a log. Its pages stay open as tabs, and a program can open beside it.
 - [jobwatch](https://github.com/CurtisD4q/jobwatch): whether backup and sync jobs are working, and whether they will keep working, with each job's run lengths as a chart.
-- [susynth](https://github.com/CurtisD4q/susynth): an instrument for live-coding music. It is built on the screens (min-kit) and shows their range; it is not an administration tool and does not use the executor. Any of its pages can open in a window of its own or in a pane beside it.
+- [susynth](https://github.com/CurtisD4q/susynth): an instrument for live-coding music in Glicol. It is built on the screens (min-kit) and shows their range; it is not an administration tool and does not use the executor. Any of its pages can open in a window of its own or in a pane beside it.
 - [min-hub](https://github.com/CurtisD4q/min-hub): one program that opens every function module.
 - [min-diskmap](https://github.com/CurtisD4q/min-diskmap): `min-dm`, a map of what is filling a disk.
 - [pmin-apps](https://github.com/CurtisD4q/pmin-apps): `pmin-hub` and `pmin-dm`, the two above with Peppermint's industry frameworks plugged in.
